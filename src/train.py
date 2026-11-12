@@ -1,10 +1,10 @@
 """One training script; the experiment is chosen by --mode.
 
-  E0 intact:   python train.py --data data_dry --model cnn --epochs 15 --out runs/dry/cnn
-  E2 torn:     python train.py --mode torn --torn-p 0.5 [--realism no-fibre] ...
-  E3 set:      python train.py --mode set --pool attn --init runs/dry/e2_cnn/best.pt ...
-  python train.py ... --resume            # continue from <out>/last.pt
-  python train.py ... --subset 200 --no-aug --epochs 30   # overfit test (intact mode)
+  E0 intact:   python src/train.py --data data_dry --model cnn --epochs 15 --out runs/dry/cnn
+  E2 torn:     python src/train.py --mode torn --torn-p 0.5 [--realism no-fibre] ...
+  E3 set:      python src/train.py --mode set --pool attn --init runs/dry/e2_cnn/best.pt ...
+  python src/train.py ... --resume            # continue from <out>/last.pt
+  python src/train.py ... --subset 200 --no-aug --epochs 30   # overfit test (intact mode)
 """
 import argparse, json, os, random, time
 import numpy as np

@@ -158,7 +158,7 @@ class BenchSets(Dataset):
         return torch.stack([self.pieces[j][0] for j in idx]), self.pieces.rows[idx[0]]['label']
 
 
-if __name__ == '__main__':  # smoke test: python data.py data_dry
+if __name__ == '__main__':  # smoke test: python src/data.py data_dry
     import sys
     root = sys.argv[1] if len(sys.argv) > 1 else 'data_dry'
     tl, vl = make_loaders(root, batch=256, workers=0)

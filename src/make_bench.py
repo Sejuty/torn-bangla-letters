@@ -1,8 +1,8 @@
 """Fixed torn benchmarks (Phase 2): every model is scored on exactly the same fragments.
 
-  python make_bench.py --data data_dry --split test --out bench_dry
+  python src/make_bench.py --data data_dry --split test --out bench_dry
   -> bench_dry/test_{2,3,4}p/{frags,masks}/<cls>/<stem>_p<k>.png + meta.jsonl (paths relative to that folder)
-  python make_bench.py --data data_dry --grid results/dry   # 100-tear visual check grids
+  python src/make_bench.py --data data_dry --grid results/dry   # 100-tear visual check grids
 """
 import argparse, glob, json, os, zlib
 import numpy as np

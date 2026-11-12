@@ -5,7 +5,7 @@ lit background (small rotation, random spots), blurs, and saves JPEGs plus label
 real_prep.py expects. Results on these photos only test the photo pipeline (segmentation, binarising)
 -- they say NOTHING about real torn paper, because the tears come from our own simulator.
 
-  python make_fake_photos.py --data data_dry --split test --writers 2 --out real_dry/photos
+  python src/make_fake_photos.py --data data_dry --split test --writers 2 --out real_dry/photos
 """
 import argparse, csv, glob, os, zlib
 import numpy as np

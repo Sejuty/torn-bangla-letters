@@ -1,6 +1,6 @@
 """Phase 5: printable A4 collection form (50 boxes, one per letter).
 
-  python make_form.py --out real/form.pdf
+  python src/make_form.py --out real/form.pdf
 
 Each box is 28x28 mm with a cut line around it. The target letter and its number are printed ABOVE the
 box (outside the cut), so no printed ink ends up on the torn pieces. A tiny light-grey class number

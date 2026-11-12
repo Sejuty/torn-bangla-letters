@@ -1,10 +1,10 @@
 """All evaluations. Each writes <outdir>/<name>.json (+ figures) and appends rows to <outdir>/summary.csv
 (columns from PLAN.md section 4: experiment, model, seed, condition, top1, top5, macroF1, plus n and ckpt).
 
-  intact      E0 / any model on whole letters      python eval.py intact --ckpt C --data data_dry --split test
-  pieces      E1 / E2 single fragments             python eval.py pieces --ckpt C --bench bench_dry --split test
-  fusion      E3 all fragments of a letter         python eval.py fusion --ckpt E2 --set-ckpts S1 S2 --bench ...
-  reassemble  E4 oracle / real reassembly          python eval.py reassemble --ckpt E2 --how oracle real --bench ...
+  intact      E0 / any model on whole letters      python src/eval.py intact --ckpt C --data data_dry --split test
+  pieces      E1 / E2 single fragments             python src/eval.py pieces --ckpt C --bench bench_dry --split test
+  fusion      E3 all fragments of a letter         python src/eval.py fusion --ckpt E2 --set-ckpts S1 S2 --bench ...
+  reassemble  E4 oracle / real reassembly          python src/eval.py reassemble --ckpt E2 --how oracle real --bench ...
 """
 import argparse, csv, json, os, zlib
 from collections import defaultdict

@@ -1,6 +1,6 @@
 """Phase 5: phone photos of torn pieces -> the same benchmark format as make_bench.py.
 
-  python real_prep.py --photos real/photos --labels real/labels.csv --out real/bench
+  python src/real_prep.py --photos real/photos --labels real/labels.csv --out real/bench
 
 labels.csv columns: writer, class (1-50), n_pieces, photo_file, kind ('torn' or 'intact')
 Photos: pieces on a plain dark background, phone held overhead, pieces roughly upright.
