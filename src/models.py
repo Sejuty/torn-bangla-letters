@@ -18,16 +18,24 @@ class SmallCNN(nn.Module):
         return self.head(self.features(x))
 
 
-def resnet18_1ch(n_classes=50):
-    """ResNet18 for 1-channel 64x64: 3x3 stride-1 stem, no max-pool."""
+def resnet18_1ch(n_classes=50, maxpool=False):
+    """ResNet18 for 1-channel 64x64 input with a 3x3 stride-1 stem.
+    maxpool=False: no max-pool, 64x64 maps in layer1 (~5 h per 30-epoch E0 run on the M4 Air).
+    maxpool=True:  keep the 3x3 stride-2 max-pool, 32x32 maps in layer1 (~3.5x faster, ~1.5 h)."""
     m = resnet18(weights=None, num_classes=n_classes)
     m.conv1 = nn.Conv2d(1, 64, 3, stride=1, padding=1, bias=False)
-    m.maxpool = nn.Identity()
+    if not maxpool:
+        m.maxpool = nn.Identity()
     return m
 
 
+MODELS = {'cnn': SmallCNN,
+          'resnet18': resnet18_1ch,
+          'resnet18mp': lambda n: resnet18_1ch(n, maxpool=True)}
+
+
 def build(name, n_classes=50):
-    return {'cnn': SmallCNN, 'resnet18': resnet18_1ch}[name](n_classes)
+    return MODELS[name](n_classes)
 
 
 def split_classifier(name, model):
@@ -46,6 +54,7 @@ class SetFusion(nn.Module):
     Pieces are encoded individually (padding slots never reach the encoder or its BatchNorm)."""
     def __init__(self, backbone='cnn', pool='attn', n_classes=50):
         super().__init__()
+        self.backbone = backbone
         self.enc, self.cls = split_classifier(backbone, build(backbone, n_classes))
         d = self.cls.in_features
         self.pool = pool
@@ -68,12 +77,9 @@ class SetFusion(nn.Module):
 
     def init_from_single(self, state):
         """Start from a trained single-image model (E2): encoder + classifier weights."""
-        full = build(self._backbone_name()); full.load_state_dict(state)
-        enc, lin = split_classifier(self._backbone_name(), full)
+        full = build(self.backbone); full.load_state_dict(state)
+        enc, lin = split_classifier(self.backbone, full)
         self.enc.load_state_dict(enc.state_dict()); self.cls.load_state_dict(lin.state_dict())
-
-    def _backbone_name(self):
-        return 'cnn' if isinstance(self.enc, SmallCNN) else 'resnet18'
 
 
 def pick_device():
@@ -86,7 +92,7 @@ def pick_device():
 
 if __name__ == '__main__':  # smoke test: forward pass on the chosen device
     dev = pick_device()
-    for name in ['cnn', 'resnet18']:
+    for name in MODELS:
         m = build(name).to(dev)
         out = m(torch.randn(8, 1, 64, 64, device=dev))
         print(name, dev, 'out', tuple(out.shape), 'params', f'{sum(p.numel() for p in m.parameters())/1e6:.2f}M')

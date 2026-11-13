@@ -70,7 +70,7 @@ def evaluate(model, loader, dev):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--data', default='data')
-    p.add_argument('--model', default='resnet18', choices=['cnn', 'resnet18'])
+    p.add_argument('--model', default='resnet18', choices=['cnn', 'resnet18', 'resnet18mp'])
     p.add_argument('--epochs', type=int, default=30)
     p.add_argument('--batch', type=int, default=256)
     p.add_argument('--lr', type=float, default=1e-3)
