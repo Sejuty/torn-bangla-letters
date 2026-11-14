@@ -226,8 +226,9 @@ def cmd_reassemble(a, dev):
         d = f'{a.bench}/{a.split}_{n}p'
         rows = read_bench(d)
         groups = list(group_letters(rows).values())
-        if a.limit:
-            groups = groups[:a.limit]
+        if a.limit:  # random letters (fixed seed); the bench is sorted by class, so the first N would be 1-2 classes
+            pick = np.random.default_rng(0).permutation(len(groups))[:a.limit]
+            groups = [groups[i] for i in sorted(pick)]
         yl = np.array([rows[idx[0]]['label'] for idx in groups])
         for how in a.how:
             imgs, ok, perrs = [], [], []
@@ -292,7 +293,7 @@ if __name__ == '__main__':
             s.add_argument('--set-ckpts', nargs='*', default=[])
         if name == 'reassemble':
             s.add_argument('--how', nargs='+', default=['intact', 'oracle', 'real'], choices=['intact', 'oracle', 'real'])
-            s.add_argument('--limit', type=int, default=None, help='only the first N letters per piece count')
+            s.add_argument('--limit', type=int, default=None, help='only N random letters per piece count (fixed seed)')
     a = p.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     dev = pick_device()
