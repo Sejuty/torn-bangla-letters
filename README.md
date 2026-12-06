@@ -2,6 +2,10 @@
 
 Recognizing handwritten Bangla characters from torn paper fragments.
 
+![Four handwritten Bangla letters, each shown whole and then torn into 2, 3 and 4 pieces by the tear simulator](docs/torn-letters.png)
+
+*Four test-set letters, whole and torn into 2, 3 and 4 pieces by the simulator. Can a model still tell which letter it was?*
+
 Given 2, 3 or 4 pieces of a torn letter, can we still tell which of the 50 basic Bangla letters it was? This repo contains a tear simulator, fixed torn-letter benchmarks built from [BanglaLekha-Isolated](https://data.mendeley.com/datasets/hf6sf8zrkc/2), and a comparison of three ways to use the pieces:
 
 1. **Single piece:** classify one fragment on its own (E1, E2).
@@ -35,6 +39,8 @@ Top-1 accuracy (%) on the held-out test split (9,879 letters, 50 classes, writer
 | E3 set model, attention pooling | 94.5 | **93.7** | 92.0 |
 | E4 perfect reassembly (oracle layout, E2 model) | 94.4 | 93.5 | 92.6 |
 | E4 real jigsaw reassembly (E2 model, 300 letters) | 90.3 | 66.3 | 48.0 |
+
+![Grouped bar chart of top-1 accuracy for 2, 3 and 4 pieces. The set model scores 95, 94 and 92 percent, close to the 96 percent for an untorn letter. Real jigsaw reassembly drops from 90 to 66 to 48 percent.](docs/results.png)
 
 Main findings:
 
@@ -115,6 +121,10 @@ Checkpoints and result files are not tracked in git (`runs/`, `results/` and `be
 ## Real torn-paper test (E5, planned)
 
 `make_form.py` prints an A4 form with 50 boxes, one per letter. The intended protocol is: writers fill the form, the boxes are cut apart and torn by hand into 2–4 pieces, and the pieces are photographed on a plain blue or green cloth. `real_prep.py` then segments the photos into the same benchmark format used above, so the existing models can be evaluated unchanged. See [PLAN.md](PLAN.md) for the full research plan.
+
+## Figures
+
+The sample letters in the images above come from BanglaLekha-Isolated and the pieces from this repo's tear simulator. The chart plots the numbers in the results table.
 
 ## Citation and license
 
