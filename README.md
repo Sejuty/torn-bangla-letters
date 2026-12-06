@@ -128,4 +128,4 @@ The sample letters in the images above come from BanglaLekha-Isolated and the pi
 
 ## Citation and license
 
-No license has been chosen yet. Add a `LICENSE` file before others reuse the code. If you use the data, cite BanglaLekha-Isolated (Biswas et al., Mendeley Data / Data in Brief).
+The code is released under the [MIT License](LICENSE). The BanglaLekha-Isolated dataset is not covered by it and has its own terms. If you use the data, cite BanglaLekha-Isolated (Biswas et al., Mendeley Data / Data in Brief).
