@@ -57,6 +57,10 @@ Main findings:
 - One dataset (BanglaLekha-Isolated, 50 basic letters, clean scans), one backbone (ResNet18), isolated characters only.
 - The reassembly baseline is a greedy geometric matcher, scored on 300 letters per piece count.
 
+## Trained models
+
+The five trained models (E0, E2 and the three E3 set models, ResNet-18, seed 0) are on Hugging Face: https://huggingface.co/author00/torn-bangla-letters-resnet18 (MIT). Checkpoints are not stored in this repo. The model card shows how to load them with `src/models.py`.
+
 ## Setup
 
 Python 3.10+ and PyTorch (developed on Python 3.14, torch 2.15, on an Apple Silicon Mac using the `mps` backend; `PYTORCH_ENABLE_MPS_FALLBACK=1` was set). Needed packages: `torch`, `torchvision`, `numpy`, `scipy`, `Pillow`, `matplotlib`.
