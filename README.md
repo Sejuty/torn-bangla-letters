@@ -11,12 +11,12 @@ Given 2, 3 or 4 pieces of a torn letter, can we still tell which of the 50 basic
 1. **Single piece:** classify one fragment on its own (E1, E2).
 2. **Fuse pieces:** classify all fragments together, either by averaging per-piece predictions or with a set model over all pieces (E3).
 3. **Reassemble pieces:** put the fragments back together first, then classify (E4).
-
 ## Status
 
 | Experiment | State |
 |---|---|
-| E0–E4 on simulated tears | Done, full data, one seed (0) |
+| Idea and options study | From Apr 2026, local notes (not in this repo) |
+| E0–E4 on simulated tears | Done from Nov 2026, full data, one seed (0) |
 | Extra seeds (error bars) | Not done |
 | E5, real torn-paper photos | Code is ready and tested on synthetic photos; **no real data collected yet** |
 
